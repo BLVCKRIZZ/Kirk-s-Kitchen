@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="site-data.js?v=1" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -21,13 +24,13 @@
   <p id="site-error" class="err site-error wrap" role="alert" hidden></p>
   <main>
     <section class="hero">
-      <img class="hero-photo" src="Assets/hero img.webp" alt="" aria-hidden="true">
+      <img class="hero-photo" src="Assets/hero%20img.webp" data-hero-image alt="" aria-hidden="true">
       <div class="wrap hero-content">
         <img class="hero-logo" src="logo.webp" alt="Kirk’s Kitchen logo">
         <p class="hero-kicker">Locally made in Jeffreys Bay</p>
         <h1>Burgers worth gathering for.</h1>
         <p>Good food, made fresh. Pre-order by WhatsApp for pickup or Jeffreys Bay delivery.</p>
-        <p class="hero-service"><span>Friday 14:00–21:00</span><span>Saturday 13:00–20:00</span><span>Delivery R50</span></p>
+        <p class="hero-service"><span data-opening-hours>Friday 14:00–21:00 · Saturday 13:00–20:00</span><span>Delivery <span data-delivery-fee>R50</span></span></p>
         <div class="hero-actions">
           <a class="btn" href="products.html">Order a burger</a>
           <a class="btn ghost" href="#opening-hours">View opening hours</a>
@@ -95,21 +98,21 @@
       <div class="info-grid">
         <div class="panel">
           <h2>Opening Hours</h2>
-          <p><strong>Friday</strong> 14:00–21:00<br><strong>Saturday</strong> 13:00–20:00</p>
+          <p data-opening-hours>Friday 14:00–21:00 · Saturday 13:00–20:00</p>
         </div>
         <div class="panel">
           <h2>Visit Us</h2>
-          <address><a href="https://www.google.com/maps/search/?api=1&query=24+Tulip+Ave+Wavecrest+Jeffreys+Bay" target="_blank" rel="noopener">24 Tulip Ave<br>Wavecrest, Jeffreys Bay</a></address>
-          <p>Delivery in Jeffreys Bay: R50</p>
+          <address><a data-address href="https://www.google.com/maps/search/?api=1&query=24+Tulip+Ave+Wavecrest+Jeffreys+Bay" target="_blank" rel="noopener">24 Tulip Ave, Wavecrest, Jeffreys Bay</a></address>
+          <p>Delivery in Jeffreys Bay: <span data-delivery-fee>R50</span></p>
         </div>
       </div>
-      <p>Pre-order a day ahead for fresh food the next day. Walk-ins are welcome; quantities are limited.</p>
+      <p data-preorder-notice>Pre-order a day ahead for fresh food the next day. Walk-ins are welcome; quantities are limited.</p>
       <a class="btn" href="products.html">Pre-order now</a>
     </div></section>
   </main>
   <footer><div class="wrap">
-    <div class="row"><a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div class="footer-contact"><a href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen</span></div>
+    <div class="row"><a class="btn ghost" data-instagram-link href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" data-whatsapp-link href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="footer-contact"><a data-phone-link data-whatsapp-text href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen</span></div>
   </div></footer>
 </body>
 </html>

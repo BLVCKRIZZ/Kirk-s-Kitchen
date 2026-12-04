@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Owner dashboard – Kirk’s Kitchen</title>
+  <link rel="icon" type="image/png" href="logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="admin.css?v=1">
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="site-data.js?v=1" defer></script>
+  <script src="admin.js?v=1" defer></script>
+</head>
+<body class="admin-page">
+  <main class="admin-wrap">
+    <header class="admin-header">
+      <a class="brand" href="index.html"><img src="logo.webp" alt=""><span>Kirk’s Kitchen</span></a>
+      <a class="btn ghost" href="index.html" target="_blank" rel="noopener">View site</a>
+    </header>
+    <section class="admin-panel panel" id="login-panel">
+      <h1>Owner sign in</h1>
+      <p>Sign in with the owner email and password. Only the account set up for this site can make changes.</p>
+      <p class="admin-status" id="login-status" role="status" aria-live="polite"></p>
+      <form id="login-form">
+        <label for="login-email">Email address</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <div id="dashboard" hidden>
+      <div class="admin-title">
+        <div><p class="section-kicker">Your simple site editor</p><h1>Manage your site</h1></div>
+        <div class="admin-actions"><span id="signed-in-as"></span><button class="btn ghost" id="logout" type="button">Sign out</button></div>
+      </div>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+
+      <section class="admin-panel panel">
+        <h2>Menu items</h2>
+        <p>Add or change dishes, prices and photos. Sold-out dishes stay visible but cannot be added to an order.</p>
+        <div id="menu-items" class="admin-menu-list"></div>
+        <details id="item-editor" class="editor-details">
+          <summary id="item-editor-title">Add a menu item</summary>
+          <form id="item-form" class="admin-form">
+            <input id="item-id" type="hidden">
+            <label for="item-name">Dish name</label>
+            <input id="item-name" maxlength="100" required>
+            <label for="item-description">Description</label>
+            <textarea id="item-description" rows="3" maxlength="500"></textarea>
+            <div class="form-grid">
+              <div><label for="item-price">Price (Rands)</label><input id="item-price" type="number" min="0.01" step="0.01" required></div>
+              <div><label for="item-category">Category</label><input id="item-category" maxlength="60" placeholder="Burgers" required></div>
+              <div><label for="item-order">Display order</label><input id="item-order" type="number" min="0" step="1" value="10" required></div>
+            </div>
+            <label class="check-row"><input id="item-available" type="checkbox" checked> Available to order</label>
+            <div class="form-grid">
+              <div><label for="item-addon-name">Optional add-on name</label><input id="item-addon-name" maxlength="50" placeholder="Chips"></div>
+              <div><label for="item-addon-price">Add-on price (Rands)</label><input id="item-addon-price" type="number" min="0" step="0.01" value="0"></div>
+            </div>
+            <label for="item-photo">Dish photo (phone or computer)</label>
+            <input id="item-photo" type="file" accept="image/*">
+            <img id="item-photo-preview" class="image-preview" alt="Selected dish photo preview" hidden>
+            <button class="text-button" id="clear-item-photo" type="button" hidden>Remove this photo</button>
+            <div class="form-buttons">
+              <button class="btn" type="submit">Save menu item</button>
+              <button class="btn ghost" id="cancel-item" type="button">Cancel</button>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="admin-panel panel">
+        <h2>Opening hours</h2>
+        <p>Choose which days you are open. Leave a day unchecked for closed.</p>
+        <form id="hours-form" class="admin-form">
+          <div id="hours-editor" class="hours-list"></div>
+          <button class="btn" type="submit">Save opening hours</button>
+        </form>
+      </section>
+
+      <section class="admin-panel panel">
+        <h2>Business details and photos</h2>
+        <p>These details appear on the home, contact, about, menu and order pages.</p>
+        <form id="business-form" class="admin-form">
+          <label for="business-address">Address</label>
+          <input id="business-address" maxlength="250" required>
+          <label for="business-whatsapp">WhatsApp number</label>
+          <input id="business-whatsapp" type="tel" maxlength="30" required>
+          <label for="delivery-fee">Delivery fee (Rands)</label>
+          <input id="delivery-fee" type="number" min="0" step="0.01" required>
+          <label for="preorder-notice">Pre-order notice</label>
+          <textarea id="preorder-notice" rows="3" maxlength="500"></textarea>
+          <label for="instagram-url">Instagram link</label>
+          <input id="instagram-url" type="url" maxlength="250">
+          <label for="about-text">About page text</label>
+          <textarea id="about-text" rows="5" maxlength="3000"></textarea>
+          <fieldset>
+            <legend>Temporary closure</legend>
+            <label class="check-row"><input id="temporarily-closed" type="checkbox"> We are temporarily closed</label>
+            <label for="closure-message">Optional message to visitors</label>
+            <input id="closure-message" maxlength="250" placeholder="For example: Closed for the holidays; back on 6 January">
+          </fieldset>
+          <fieldset>
+            <legend>Home page hero photo</legend>
+            <p class="small-note">Choose a clear, landscape photo. It will be resized to fit the website.</p>
+            <input id="hero-photo" type="file" accept="image/*">
+            <img id="hero-photo-preview" class="image-preview hero-preview" alt="Home page photo preview" hidden>
+            <button class="text-button" id="clear-hero-photo" type="button">Use the original home photo</button>
+          </fieldset>
+          <button class="btn" type="submit">Save business details</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="site-data.js?v=1" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -27,8 +30,8 @@
     </div></section>
   </main>
   <footer><div class="wrap">
-    <div class="row"><a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div class="footer-contact"><a href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen Food Truck</span></div>
+    <div class="row"><a class="btn ghost" data-instagram-link href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" data-whatsapp-link href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="footer-contact"><a data-phone-link data-whatsapp-text href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen Food Truck</span></div>
   </div></footer>
   <a class="bar" id="bar" href="cart.html"><span id="barcount"></span><span id="bartotal"></span></a>
 </body>

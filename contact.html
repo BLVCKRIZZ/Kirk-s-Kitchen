@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <script src="supabase-config.js?v=1" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="site-data.js?v=1" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <header><div class="wrap">
@@ -26,31 +29,31 @@
       <div class="info-grid">
         <div class="panel">
           <h2>WhatsApp</h2>
-          <p><a href="https://wa.me/27817310083" target="_blank" rel="noopener">081 731 0083 (Kirk)</a></p>
+          <p><a data-whatsapp-link href="https://wa.me/27817310083" target="_blank" rel="noopener"><span data-whatsapp-text>081 731 0083</span> (Kirk)</a></p>
         </div>
         <div class="panel">
           <h2>Opening Hours</h2>
-          <p><strong>Friday</strong> 14:00–21:00<br><strong>Saturday</strong> 13:00–20:00</p>
+          <p data-opening-hours>Friday 14:00–21:00 · Saturday 13:00–20:00</p>
         </div>
         <div class="panel">
           <h2>Address &amp; Delivery</h2>
-          <address><a href="https://www.google.com/maps/search/?api=1&query=24+Tulip+Ave+Wavecrest+Jeffreys+Bay" target="_blank" rel="noopener">24 Tulip Ave<br>Wavecrest, Jeffreys Bay</a></address>
-          <p>Delivery in Jeffreys Bay: R50</p>
+          <address><a data-address href="https://www.google.com/maps/search/?api=1&query=24+Tulip+Ave+Wavecrest+Jeffreys+Bay" target="_blank" rel="noopener">24 Tulip Ave, Wavecrest, Jeffreys Bay</a></address>
+          <p>Delivery in Jeffreys Bay: <span data-delivery-fee>R50</span></p>
         </div>
         <div class="panel">
           <h2>Ordering</h2>
-          <p>Pre-order a day ahead for fresh food the next day. Walk-ins are welcome, but quantities are limited.</p>
+          <p data-preorder-notice>Pre-order a day ahead for fresh food the next day. Walk-ins are welcome, but quantities are limited.</p>
         </div>
       </div>
       <div class="row contact-actions">
-        <a class="btn" href="https://wa.me/27817310083" target="_blank" rel="noopener">Message us on WhatsApp</a>
-        <a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Follow on Instagram</a>
+        <a class="btn" data-whatsapp-link href="https://wa.me/27817310083" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        <a class="btn ghost" data-instagram-link href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
     </div></section>
   </main>
   <footer><div class="wrap">
-    <div class="row"><a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div class="footer-contact"><a href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen Food Truck</span></div>
+    <div class="row"><a class="btn ghost" data-instagram-link href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" data-whatsapp-link href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="footer-contact"><a data-phone-link data-whatsapp-text href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen Food Truck</span></div>
   </div></footer>
 </body>
 </html>
