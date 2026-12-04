@@ -9,26 +9,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <header><div class="wrap">
-    <a class="brand" href="index.html"><img src="logo.webp" alt=""><span>Kirk’s Kitchen</span></a>
+    <a class="brand" href="index.html"><img src="logo.webp" alt="Kirk’s Kitchen logo"><span>Kirk’s Kitchen</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav id="primary-navigation" aria-label="Main"><a href="index.html">Home</a><a href="products.html" aria-current="page">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="cartlink" href="cart.html">Cart (<span data-cart-count>0</span>)</a></nav>
+    <nav id="primary-navigation" aria-label="Main"><a href="index.html">Home</a><a href="products.html" aria-current="page">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="cartlink" href="cart.html">Cart (<span data-cart-count aria-live="polite">0</span>)</a></nav>
   </div></header>
   <p id="site-error" class="err site-error wrap" role="alert" hidden></p>
   <main>
     <section><div class="wrap">
       <h1>Our Menu</h1>
-      <p>Freshly made burgers and loaded fries. Choose your favourites and add them to your cart.</p>
+      <p class="page-intro">Freshly made burgers and loaded fries. Choose your favourites and add them to your order.</p>
       <div id="menulist"></div>
     </div></section>
   </main>
   <footer><div class="wrap">
     <div class="row"><a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div>© 2025 Kirk’s Kitchen Food Truck</div>
+    <div class="footer-contact"><a href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen Food Truck</span></div>
   </div></footer>
   <a class="bar" id="bar" href="cart.html"><span id="barcount"></span><span id="bartotal"></span></a>
 </body>

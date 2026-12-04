@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bevan&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <header><div class="wrap">
-    <a class="brand" href="index.html"><img src="logo.webp" alt=""><span>Kirk’s Kitchen</span></a>
+    <a class="brand" href="index.html"><img src="logo.webp" alt="Kirk’s Kitchen logo"><span>Kirk’s Kitchen</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav id="primary-navigation" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="cartlink" href="cart.html">Cart (<span data-cart-count>0</span>)</a></nav>
+    <nav id="primary-navigation" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="products.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="cartlink" href="cart.html">Cart (<span data-cart-count aria-live="polite">0</span>)</a></nav>
   </div></header>
   <p id="site-error" class="err site-error wrap" role="alert" hidden></p>
   <main>
@@ -26,9 +26,11 @@
         <img class="hero-logo" src="logo.webp" alt="Kirk’s Kitchen logo">
         <p class="hero-kicker">Locally made in Jeffreys Bay</p>
         <h1>Burgers worth gathering for.</h1>
-        <p>Good food, made fresh. Choose your favourites, pre-order on WhatsApp, and we’ll have them ready.</p>
+        <p>Good food, made fresh. Pre-order by WhatsApp for pickup or Jeffreys Bay delivery.</p>
+        <p class="hero-service"><span>Friday 14:00–21:00</span><span>Saturday 13:00–20:00</span><span>Delivery R50</span></p>
         <div class="hero-actions">
-          <a class="btn" href="products.html">Explore the menu</a>
+          <a class="btn" href="products.html">Order a burger</a>
+          <a class="btn ghost" href="#opening-hours">View opening hours</a>
         </div>
       </div>
     </section>
@@ -43,19 +45,19 @@
         <div class="food-collage" aria-label="Fresh burgers and kitchen moments">
           <figure class="collage-card collage-feature">
             <img src="Assets/business%20assets/7.webp" alt="A freshly made double cheeseburger piled high with melted cheese">
-            <figcaption></figcaption>
+            <figcaption>Fresh off the grill</figcaption>
           </figure>
           <figure class="collage-card collage-prep">
             <img src="Assets/business%20assets/2.webp" alt="Kirk preparing a fresh burger in the kitchen">
-            <figcaption></figcaption>
+            <figcaption>Made to order</figcaption>
           </figure>
           <figure class="collage-card collage-fries">
             <img src="Assets/business%20assets/3.webp" alt="Golden loaded fries served alongside a cheeseburger">
-            <figcaption></figcaption>
+            <figcaption>Golden loaded fries</figcaption>
           </figure>
           <figure class="collage-card collage-hands">
             <img src="Assets/business%20assets/4.webp" alt="A burger being carefully assembled by hand">
-            <figcaption></figcaption>
+            <figcaption>Every layer matters</figcaption>
           </figure>
         </div>
       </div>
@@ -67,25 +69,25 @@
             <p class="section-kicker">More than a good burger</p>
             <h2>Good food brings us together.</h2>
           </div>
-          <p></p>
+          <p>Family, friends and neighbours gather over honest, generous food.</p>
         </div>
         <div class="community-grid">
           <figure class="community-card">
             <img src="Assets/business%20assets/1.webp" alt="A freshly prepared order being handed across the counter">
-            <figcaption></figcaption>
+            <figcaption>Order ready</figcaption>
           </figure>
           <figure class="community-card">
             <img src="Assets/business%20assets/5.webp" alt="Local kids stopping by the kitchen for a meal">
-            <figcaption></figcaption>
+            <figcaption>Local favourites</figcaption>
           </figure>
           <figure class="community-card">
             <img src="Assets/business%20assets/6.webp" alt="A spread of burgers ready to share">
-            <figcaption></figcaption>
+            <figcaption>Made to share</figcaption>
           </figure>
         </div>
       </div>
     </section>
-    <section class="home-details"><div class="wrap">
+    <section class="home-details" id="opening-hours"><div class="wrap">
       <div class="details-heading">
         <p class="section-kicker">Come through</p>
         <h2>Your next burger is just around the corner.</h2>
@@ -97,7 +99,7 @@
         </div>
         <div class="panel">
           <h2>Visit Us</h2>
-          <address>24 Tulip Ave<br>Wavecrest, Jeffreys Bay</address>
+          <address><a href="https://www.google.com/maps/search/?api=1&query=24+Tulip+Ave+Wavecrest+Jeffreys+Bay" target="_blank" rel="noopener">24 Tulip Ave<br>Wavecrest, Jeffreys Bay</a></address>
           <p>Delivery in Jeffreys Bay: R50</p>
         </div>
       </div>
@@ -107,7 +109,7 @@
   </main>
   <footer><div class="wrap">
     <div class="row"><a class="btn ghost" href="https://www.instagram.com/kirk.skitchen" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://wa.me/27817310083" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div>© 2025 Kirk’s Kitchen</div>
+    <div class="footer-contact"><a href="tel:+27817310083">081 731 0083</a><span>© 2026 Kirk’s Kitchen</span></div>
   </div></footer>
 </body>
 </html>

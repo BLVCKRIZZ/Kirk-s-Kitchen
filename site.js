@@ -65,6 +65,17 @@
 
   var cart = loadCart();
   var selectedAddOns = {};
+  var productEntryPending = true;
+  var feedbackItemId = null;
+  var previousCartCount = null;
+  var itemImages = {
+    classic: "Assets/business assets/7.webp",
+    double: "Assets/business assets/7.webp",
+    bacon: "Assets/business assets/4.webp",
+    "double-artisan": "Assets/business assets/4.webp",
+    "small-fries": "Assets/business assets/3.webp",
+    fries: "Assets/business assets/3.webp"
+  };
 
   function price(amount) {
     return "R" + amount.toFixed(2).replace(/\.00$/, "");
@@ -81,8 +92,9 @@
   function controls(id) {
     var quantity = cart[id] || 0;
     var item = all[id];
-    if (!quantity) return '<button class="btn add" type="button" aria-label="Add ' + item.name + '" data-id="' + id + '" data-d="1">Add</button>';
-    return '<div class="qty"><button type="button" aria-label="Remove one ' + item.name + '" data-id="' + id + '" data-d="-1">−</button><output>' +
+    if (!quantity) return '<button class="btn add' + (id === feedbackItemId ? " add-feedback" : "") + '" type="button" aria-label="Add ' + item.name + '" data-id="' + id + '" data-d="1">Add</button>';
+    return '<div class="qty"><button type="button" aria-label="Remove one ' + item.name + '" data-id="' + id + '" data-d="-1">−</button><output' +
+      (id === feedbackItemId ? ' class="quantity-pop"' : "") + '>' +
       quantity + '</output><button type="button" aria-label="Add one ' + item.name + '" data-id="' + id + '" data-d="1">+</button></div>';
   }
 
@@ -110,14 +122,17 @@
           actions = '<div class="act"><span class="price">' + price(item.price) +
             '</span><div data-controls="' + item.id + '">' + controls(item.id) + "</div></div>";
         }
-        html += '<div class="' + itemClass + '"><h3>' + item.name + "</h3><p>" + item.desc +
-          "</p>" + actions + "</div>";
+        html += '<article class="' + itemClass + (productEntryPending ? " menu-enter" : "") + '">' +
+          '<img class="menu-photo" src="' + itemImages[item.id] + '" alt="' + item.name + '" loading="lazy">' +
+          '<div class="menu-copy"><h3>' + item.name + "</h3><p>" + item.desc + "</p></div>" +
+          actions + "</article>";
       });
     });
     list.innerHTML = html;
+    productEntryPending = false;
   }
 
-  function renderCart() {
+  function renderCart(updatedId) {
     var lines = document.getElementById("lines");
     if (!lines) return;
     var count = 0;
@@ -129,7 +144,8 @@
       if (!item) return;
       count += quantity;
       total += quantity * item.price;
-      html += "<li><span>" + quantity + " × " + item.name + "</span><span>" + price(quantity * item.price) + "</span></li>";
+      html += '<li' + (id === updatedId ? ' class="cart-line-enter"' : "") + '><span>' + quantity + " × " + item.name + '</span><span class="cart-line-price">' + price(quantity * item.price) +
+        '</span><button class="remove-item" type="button" data-remove="' + id + '" aria-label="Remove ' + item.name + ' from cart">Remove</button></li>';
     });
     lines.innerHTML = html;
     document.getElementById("total").textContent = price(total);
@@ -147,22 +163,37 @@
     });
     document.querySelectorAll("[data-cart-count]").forEach(function (element) {
       element.textContent = count;
+      if (previousCartCount !== null && count !== previousCartCount) {
+        element.classList.remove("cart-count-pop");
+        void element.offsetWidth;
+        element.classList.add("cart-count-pop");
+      }
     });
+    previousCartCount = count;
     var bar = document.getElementById("bar");
     if (bar) {
+      var barWasVisible = bar.classList.contains("is-visible");
       bar.style.display = count ? "flex" : "none";
+      bar.classList.toggle("is-visible", count > 0);
+      if (count > 0 && !barWasVisible) {
+        bar.classList.remove("is-visible");
+        void bar.offsetWidth;
+        bar.classList.add("is-visible");
+      }
       document.getElementById("barcount").textContent = "View cart (" + count + ")";
       document.getElementById("bartotal").textContent = price(total);
       document.body.style.paddingBottom = count ? "64px" : "0";
     }
     renderProducts();
-    renderCart();
+    renderCart(feedbackItemId);
+    feedbackItemId = null;
   }
 
   function change(id, amount) {
     if (!all[id]) return;
     cart[id] = Math.max(0, (cart[id] || 0) + amount);
     if (!cart[id]) delete cart[id];
+    feedbackItemId = id;
     saveCart();
     render();
   }
@@ -218,7 +249,21 @@
 
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-id]");
-    if (button) change(button.dataset.id, Number(button.dataset.d));
+    if (button) {
+      change(button.dataset.id, Number(button.dataset.d));
+      return;
+    }
+    var removeButton = event.target.closest("[data-remove]");
+    if (removeButton) {
+      var removeId = removeButton.dataset.remove;
+      removeButton.disabled = true;
+      removeButton.closest("li").classList.add("is-removing");
+      window.setTimeout(function () {
+        delete cart[removeId];
+        saveCart();
+        render();
+      }, 180);
+    }
   });
 
   document.addEventListener("change", function (event) {
@@ -228,6 +273,13 @@
     selectedAddOns[itemId] = checkbox.checked;
     checkbox.closest(".addon-option").classList.toggle("selected", checkbox.checked);
     var variantId = checkbox.checked ? itemId + "-" + checkbox.dataset.addonId : itemId;
+    var previousVariantId = checkbox.checked ? itemId : itemId + "-" + checkbox.dataset.addonId;
+    if (cart[previousVariantId]) {
+      cart[variantId] = (cart[variantId] || 0) + cart[previousVariantId];
+      delete cart[previousVariantId];
+      saveCart();
+      render();
+    }
     var control = checkbox.closest(".item").querySelector("[data-variant-controls]");
     control.dataset.controls = variantId;
     control.innerHTML = controls(variantId);
@@ -269,14 +321,19 @@
     copyButton.addEventListener("click", function () {
       var box = document.getElementById("msg");
       box.select();
-      try {
+      var button = this;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(box.value).then(function () {
+          button.textContent = "Copied";
+          setTimeout(function () { button.textContent = "Copy order"; }, 1800);
+        }).catch(function (error) {
+          console.error("Unable to copy the order.", error);
+        });
+      } else {
         document.execCommand("copy");
         this.textContent = "Copied";
-      } catch (error) {
-        console.error("Unable to copy the order.", error);
+        setTimeout(function () { button.textContent = "Copy order"; }, 1800);
       }
-      var button = this;
-      setTimeout(function () { button.textContent = "Copy order"; }, 1800);
     });
   }
 
